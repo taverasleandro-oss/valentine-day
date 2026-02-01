@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine's Day 💕</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    /* Basic Layout */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom right, #ffe6f0, #ffdff0);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      color: #e60073;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 30px;
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4da6;
+      color: white;
+      box-shadow: 0px 5px 15px rgba(255,105,180,0.4);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+      background-color: #ff1a75;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+      color: #333;
+      position: absolute;
+    }
+
+    img {
+      width: 150px;
+      border-radius: 15px;
+    }
+
+    /* Celebration section */
+    .celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .celebration h2 {
+      font-size: 2.5rem;
+      font-family: 'Pacifico', cursive;
+      color: #e60073;
+      margin-top: 20px;
+    }
+
+    .fireworks, .confetti {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Floating Hearts Animation */
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      color: #ff85c1;
+      font-size: 20px;
+      opacity: 0.8;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    .conf {
+      pointer-events: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      button { font-size: 1rem; padding: 10px 20px; }
+      img { width: 120px; }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Audio Player -->
+  <audio id="backgroundMusic" autoplay loop>
+    <source src="Te Quiero_spotdown.org.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Main Page -->
+  <div id="mainContent">
+    <img src="IMG_2526.jpeg" alt="Picture 1" />
+    <h1>Will you be my Valentine?</h1>
+    <div class="buttons">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">NO 😢</button>
+    </div>
+  </div>
+
+  <!-- Celebration Section -->
+  <div class="celebration" id="celebration">
+    <div class="fireworks"></div>
+    <div class="confetti"></div>
+    <img src="e0f4cf9e-ec01-4e6c-be04-53cfc415234f.JPG" alt="Celebration Picture" />
+    <h2>YAY!!! Happy Valentine's Day ❤️</h2>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const mainContent = document.getElementById('mainContent');
+    const celebration = document.getElementById('celebration');
+
+    // Move NO button away from cursor
+    noBtn.addEventListener('mouseover', () => {
+      const newX = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const newY = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = newX + 'px';
+      noBtn.style.top = newY + 'px';
+    });
+
+    // YES button click event
+    yesBtn.addEventListener('click', () => {
+      mainContent.style.display = 'none';
+      celebration.style.display = 'flex';
+
+      // Fireworks & Confetti
+      for (let i = 0; i < 50; i++) {
+        createConfetti();
+      }
+
+      // Optional heart trail
+      startHearts();
+    });
+
+    // Create floating heart background
+    function createFloatingHearts() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💗';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+    setInterval(createFloatingHearts, 800);
+
+    // Confetti generation
+    function createConfetti() {
+      const confetti = document.createElement('div');
+      confetti.classList.add('conf');
+      confetti.style.position = 'absolute';
+      confetti.style.width = '10px';
+      confetti.style.height = '10px';
+      confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+      confetti.style.left = Math.random()*100 + 'vw';
+      confetti.style.top = '0';
+      confetti.style.borderRadius = '50%';
+      confetti.style.animation = 'fall 3s linear forwards';
+      document.querySelector('.confetti').appendChild(confetti);
+      setTimeout(()=>confetti.remove(), 3000);
+    }
+
+    // Heart cursor trail
+    function startHearts() {
+      document.addEventListener('mousemove', e => {
+        const heart = document.createElement('span');
+        heart.textContent = '💖';
+        heart.style.position = 'absolute';
+        heart.style.left = e.pageX + 'px';
+        heart.style.top = e.pageY + 'px';
+        heart.style.fontSize = '20px';
+        heart.style.pointerEvents = 'none';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(), 1000);
+      });
+    }
+
+    // Falling confetti animation
+    const styleElem = document.createElement('style');
+    styleElem.textContent = `
+      @keyframes fall {
+        to {transform: translateY(100vh) rotate(720deg); opacity: 0;}
+      }
+    `;
+    document.head.appendChild(styleElem);
+  </script>
+</body>
+</html>
